@@ -14,7 +14,20 @@ permissions:
   contents: read
 
 jobs:
+  dependency-scan:
+    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@32d3cd482bdadfb38b186c0ad1b031902d55d932" # v2.7.1
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    with:
+      fail-on-vuln: true
+      upload-sarif: false
+      scan-args: |-
+        --lockfile=./pnpm-lock.yaml
+
   verify:
+    needs: dependency-scan
     runs-on: ubuntu-22.04
     permissions:
       contents: read

@@ -38,6 +38,9 @@ export const onRequest = defineRouteMiddleware((context) => {
       url: canonical,
       inLanguage: "en",
       publisher: { "@type": "Organization", name: "Barrel", url: "https://barrel.codes" },
-    }).replaceAll("<", "\u003c"),
+      // A literal \\u003c escape (not the "<" character itself, which \u003c
+      // evaluates to) stops a title/description containing "</script>" from
+      // closing this element early; JSON.parse reads it back as "<".
+    }).replaceAll("<", "\\u003c"),
   });
 });

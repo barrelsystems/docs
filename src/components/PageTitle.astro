@@ -1,0 +1,83 @@
+---
+import CopyIcon from "./CopyIcon.astro";
+import DocumentationMenu from "./DocumentationMenu";
+import { control } from "../design/recipes";
+import { markdownPath } from "../lib/markdown";
+
+const sectionLabels: ReadonlyArray<readonly [string, string]> = [
+  ["release-intelligence", "Release Intelligence"],
+  ["sdk", "SDKs & tools"],
+  ["tools", "SDKs & tools"],
+  ["reference", "SDKs & tools"],
+  ["platform", "Platform"],
+];
+
+const { entry } = Astro.locals.starlightRoute;
+const title = entry.data.title;
+const section =
+  sectionLabels.find(([prefix]) => entry.id.startsWith(prefix))?.[1] ?? "Barrel documentation";
+const markdownUrl = markdownPath(entry.id);
+---
+
+<div data-pagefind-ignore class="article-utility mb-4 flex items-center justify-between gap-4">
+  <span class="eyebrow font-mono text-[11px]/[1.5] text-secondary">{section}</span>
+  {entry.id !== "404" && (
+    <div class="page-actions relative flex items-center">
+      <barrel-copy-page>
+        <button
+          class:list={[
+            control,
+            "group text-secondary data-[state=error]:text-negative max-md:min-h-11",
+          ]}
+          type="button"
+          data-markdown={markdownUrl}
+        >
+          <span class="inline-flex group-data-[state=copied]:hidden">
+            <CopyIcon />
+          </span>
+          <svg
+            class="hidden text-link group-data-[state=copied]:block"
+            aria-hidden="true"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+          >
+            <path
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="m4 12 5.333 5.333L20 6.667"
+            />
+          </svg>
+          <span data-copy-label>
+            <span class="mobile:hidden">Copy as Markdown</span>
+            <span class="hidden mobile:inline">Copy page</span>
+          </span>
+        </button>
+        <span class="sr-only" role="status" aria-live="polite"></span>
+      </barrel-copy-page>
+      <DocumentationMenu
+        client:load
+        label="Page formats"
+        description="Use with your AI agent"
+        compact
+        links={[
+          { label: "View as Markdown", href: markdownUrl, reload: true },
+          { label: "Documentation index", href: "/docs/llms.txt", reload: true },
+          { label: "Connect your agent", href: "/docs/tools/mcp/" },
+        ]}
+      />
+    </div>
+  )}
+</div>
+<h1 class="m-0 text-[26px]/[1.3] font-medium tracking-tight text-primary max-md:text-2xl" id="_top">
+  {title}
+</h1>
+<p class="article-summary mt-3 max-w-2xl text-reading-body text-secondary">
+  {entry.data.description}
+</p>
+<script>
+  import "../scripts/copy-page";
+</script>

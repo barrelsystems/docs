@@ -1,0 +1,89 @@
+---
+import type { StarlightRouteData } from "@astrojs/starlight/route-data";
+import { navigationItem } from "../design/recipes";
+import SidebarRestorePoint from "@astrojs/starlight/components/SidebarRestorePoint.astro";
+
+type Entry = StarlightRouteData["sidebar"][number];
+
+interface Props {
+  entries: Entry[];
+  nested?: boolean;
+}
+
+const { entries, nested = false } = Astro.props;
+
+function linkLocation(entry: Entry) {
+  if (entry.type !== "link") return undefined;
+
+  if (entry.isCurrent) return "page";
+
+  if (entry.href === "/docs/reference/electron/" && Astro.url.pathname.startsWith(entry.href)) {
+    return "location";
+  }
+
+  return undefined;
+}
+
+function containsCurrent(entry: Entry): boolean {
+  return entry.type === "link" ? Boolean(linkLocation(entry)) : entry.entries.some(containsCurrent);
+}
+---
+
+<ul class:list={["docs-nav-list m-0 list-none p-0", nested ? "docs-nav-nested" : "space-y-6"]}>
+  {entries.map((entry) => (
+    <li>
+      {entry.type === "link" ? (
+        <a
+          {...entry.attrs}
+          href={entry.href}
+          aria-current={linkLocation(entry)}
+          class:list={[
+            navigationItem,
+            "group docs-nav-link border-l border-border mobile:min-h-11 mobile:text-sm/5",
+            entry.attrs.class,
+          ]}
+        >
+          <span
+            class="docs-nav-selection pointer-events-none absolute inset-y-0 -left-px w-0.5 bg-primary opacity-0 group-aria-[current=location]:opacity-100 group-aria-[current=location]:[view-transition-name:docs-selection] group-aria-[current=page]:opacity-100 group-aria-[current=page]:[view-transition-name:docs-selection]"
+            aria-hidden="true"
+          />
+          <span>{entry.label}</span>
+          {entry.badge && (
+            <span class="rounded-[5px] border border-border px-1 text-[10px]">
+              {entry.badge.text}
+            </span>
+          )}
+        </a>
+      ) : !nested && !entry.collapsed ? (
+        <section class="docs-nav-group" aria-label={entry.label}>
+          <h2 class="mb-2 text-xs/[1.35] font-normal tracking-normal text-secondary">
+            {entry.label}
+          </h2>
+          <Astro.self entries={entry.entries} nested />
+        </section>
+      ) : (
+        <details
+          class="docs-nav-fold [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-190 open:details-content:h-auto"
+          open={containsCurrent(entry) || !entry.collapsed}
+        >
+          <summary class="flex min-h-8 cursor-pointer list-none items-center justify-between text-xs/[1.35] font-normal text-secondary hover:text-primary pointer-coarse:min-h-11 mobile:min-h-11 mobile:text-sm/5 [&_svg]:transition-transform [&_svg]:duration-160 in-open:[&_svg]:rotate-90 [&::-webkit-details-marker]:hidden">
+            <span>{entry.label}</span>
+            <svg
+              aria-hidden="true"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="m9 6 6 6-6 6" />
+            </svg>
+          </summary>
+          <SidebarRestorePoint />
+          <Astro.self entries={entry.entries} nested />
+        </details>
+      )}
+    </li>
+  ))}
+</ul>

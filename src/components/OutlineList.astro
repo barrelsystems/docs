@@ -1,0 +1,24 @@
+---
+import type { StarlightRouteData } from "@astrojs/starlight/route-data";
+
+type Outline = NonNullable<StarlightRouteData["toc"]>["items"];
+interface Props {
+  items: Outline;
+}
+const { items } = Astro.props;
+---
+
+<ul class="m-0 list-none border-l border-border p-0 [&_ul]:border-0 [&_ul]:pl-3">
+  {items.map((item) => (
+    <li class="m-0">
+      <a
+        class="relative block px-3 py-1.5 text-xs/normal text-secondary no-underline before:pointer-events-none before:absolute before:inset-y-1.5 before:-left-px before:w-0.5 before:scale-y-0 before:bg-primary before:transition-transform before:duration-160 hover:text-primary hover:no-underline aria-current:text-primary aria-current:before:scale-y-100"
+        href={"#" + item.slug}
+        data-astro-reload
+      >
+        <span>{item.text}</span>
+      </a>
+      {item.children.length > 0 && <Astro.self items={item.children} />}
+    </li>
+  ))}
+</ul>

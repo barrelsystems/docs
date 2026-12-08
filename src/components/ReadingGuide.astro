@@ -1,0 +1,40 @@
+---
+import OutlineList from "./OutlineList.astro";
+
+const { toc } = Astro.locals.starlightRoute;
+---
+
+<div class="reading-guide max-w-56">
+  {toc && (
+    <barrel-reading-outline>
+      <nav aria-labelledby="docs-on-this-page">
+        <h2
+          class="mb-3.5 text-xs/normal font-normal tracking-normal text-primary"
+          id="docs-on-this-page"
+        >
+          On this page
+        </h2>
+        <OutlineList items={toc.items} />
+      </nav>
+    </barrel-reading-outline>
+  )}
+  <a
+    class="guide-top mt-5 flex items-center justify-between border-t border-border py-3 text-xs/normal text-secondary hover:text-primary [&_svg]:transition-transform [&_svg]:duration-120 hover:[&_svg]:-translate-y-0.5 motion-reduce:[&_svg]:transition-none"
+    href="#"
+    data-astro-reload
+  >
+    Back to top
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none">
+      <path
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-width="1.5"
+        d="m19 12-7-7-7.001 7m7-7v14"
+      />
+    </svg>
+  </a>
+</div>
+
+<script>
+  import "../scripts/reading-outline";
+</script>

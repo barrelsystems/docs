@@ -1,0 +1,25 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "words": [
+    "astrojs",
+    "barrelsystems",
+    "Quattro",
+    "rollouts",
+    "Streamable",
+    "Tauri",
+    "squircle",
+    "vtbot",
+    "pagefind",
+    "llms",
+    "logomark",
+    "SPCG",
+    "cookieless",
+    "posthog",
+    "autocapture",
+    "pageleave",
+    "gsap",
+    "grotesk"
+  ],
+  "ignorePaths": ["src/assets/**/*.svg"]
+}

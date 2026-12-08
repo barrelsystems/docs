@@ -1,7 +1,10 @@
 {
   "extends": "astro/tsconfigs/strictest",
   "compilerOptions": {
-    // Not inherited from `strictest` — added by hand to match this
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "types": ["typed-query-selector"],
+    // Not inherited from `strictest`; added by hand to match this
     // family's standard strictness bar for a standalone Astro project.
     "noPropertyAccessFromIndexSignature": true,
     "noUncheckedSideEffectImports": true,

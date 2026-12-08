@@ -1,0 +1,38 @@
+---
+import StarlightHead from "@astrojs/starlight/components/Head.astro";
+import Navigation from "astro-vtbot/components/starlight/Base.astro";
+import quattro from "../assets/fonts/ia-writer-quattro.woff2?url";
+import host from "../assets/fonts/host-grotesk.woff2?url";
+import mono from "../assets/fonts/ia-writer-mono.woff2?url";
+---
+
+<Navigation retainCurrentPageMarker>
+  <StarlightHead />
+  <link rel="apple-touch-icon" sizes="180x180" href="/docs/apple-touch-icon.png" />
+  <link rel="manifest" href="/docs/site.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="Barrel" />
+  <link rel="preload" href={host} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={quattro} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={mono} as="font" type="font/woff2" crossorigin />
+  {import.meta.env["PUBLIC_CF_BEACON_TOKEN"] && (
+    <script
+      is:inline
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon={JSON.stringify({ token: import.meta.env["PUBLIC_CF_BEACON_TOKEN"] })}
+    ></script>
+  )}
+</Navigation>
+<script>
+  import "../scripts/native-input";
+  import "../scripts/reading-motion";
+  import "../scripts/observability";
+  import "../scripts/favicon";
+  import "../scripts/sidebar-navigation";
+
+  document.addEventListener("astro:before-preparation", () => {
+    const menu = document.querySelector<HTMLElement>("#starlight__sidebar:popover-open");
+
+    menu?.hidePopover();
+  });
+</script>

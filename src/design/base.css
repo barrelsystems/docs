@@ -1,0 +1,89 @@
+/* Shared interaction rules; each consuming theme supplies its --design-* role values. */
+
+/* Small rounded controls approximate the design's 60% corner smoothing. */
+@utility corner-smooth {
+  corner-shape: squircle;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-synthesis: none;
+    font-variation-settings: "SPCG" 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--design-scrollbar-thumb, currentColor) transparent;
+  }
+
+  :root[data-scrollbar-engaged],
+  :root:has(:focus-visible) {
+    --design-scrollbar-thumb: var(--design-scrollbar-thumb-engaged, currentColor);
+  }
+
+  body {
+    position: relative;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  a[href],
+  button:enabled,
+  summary,
+  input[type="range"]:enabled {
+    cursor: pointer;
+  }
+
+  input[type="email"],
+  input[type="text"],
+  input[type="password"],
+  textarea {
+    cursor: text;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: default;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--design-focus-color, currentColor);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--design-selection-bg, color-mix(in oklab, currentColor 20%, transparent));
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  button,
+  summary {
+    transition:
+      background-color 100ms linear,
+      border-color 100ms linear;
+  }
+}

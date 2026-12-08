@@ -1,0 +1,526 @@
+@layer theme, base, starlight.base, starlight.core, starlight.content, starlight.components, components, utilities;
+@import "tailwindcss";
+@import "../design/generated/theme.gen.css";
+@import "../design/base.css";
+
+@custom-variant mobile (@media (width < 50rem));
+@custom-variant short-viewport (@media (height < 35rem));
+
+/* Barrel reading roles use the same brand foundations as the product. */
+@font-face {
+  font-family: "Host Grotesk";
+  src: url("../assets/fonts/host-grotesk.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "iA Writer Quattro V";
+  src: url("../assets/fonts/ia-writer-quattro.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "iA Writer Mono V";
+  src: url("../assets/fonts/ia-writer-mono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@theme {
+  --font-reading: "Host Grotesk", "Host Grotesk fallback", Arial, sans-serif;
+  --text-reading-body: 15px;
+  --text-reading-body--line-height: 1.6;
+  --text-reading-section: 19px;
+  --text-reading-section--line-height: 1.4;
+  --text-reading-subsection: 16px;
+  --text-reading-subsection--line-height: 1.5;
+  --design-focus-color: var(--color-primary);
+  --design-selection-bg: color-mix(in oklab, var(--color-primary) 20%, transparent);
+  --design-scrollbar-thumb: color-mix(in oklab, var(--color-secondary) 45%, transparent);
+  --design-scrollbar-thumb-engaged: color-mix(in oklab, var(--color-secondary) 68%, transparent);
+}
+
+:root,
+:root[data-theme] {
+  --barrel-canvas: var(--color-canvas);
+  --barrel-panel: var(--color-panel);
+  --barrel-border: var(--color-border);
+  --barrel-primary: var(--color-primary);
+  --barrel-secondary: var(--color-secondary);
+  --barrel-link: var(--color-link);
+  --barrel-cream: var(--color-action-primary);
+  --sl-color-white: var(--color-primary);
+  --sl-color-black: var(--color-canvas);
+  --sl-color-gray-1: var(--color-primary);
+  --sl-color-gray-2: var(--color-primary);
+  --sl-color-gray-3: var(--color-secondary);
+  --sl-color-gray-4: var(--color-placeholder);
+  --sl-color-gray-5: var(--color-border);
+  --sl-color-gray-6: var(--color-panel);
+  --sl-color-gray-7: var(--color-panel);
+  --sl-color-accent-low: var(--color-selected);
+  --sl-color-accent: var(--color-link);
+  --sl-color-accent-high: var(--color-link);
+  --sl-color-bg: var(--color-canvas);
+  --sl-color-bg-nav: var(--color-canvas);
+  --sl-color-bg-sidebar: var(--color-canvas);
+  --sl-color-text: var(--color-primary);
+  --sl-color-text-accent: var(--color-link);
+  --sl-color-hairline-light: var(--color-border);
+  --sl-color-hairline-shade: var(--color-border);
+  --sl-font: var(--font-quattro);
+  --sl-font-mono: var(--font-mono);
+  --sl-text-body: var(--text-reading-body);
+  --sl-text-h1: 1.625rem;
+  --sl-text-h2: var(--text-reading-section);
+  --sl-text-h3: var(--text-reading-subsection);
+  --sl-line-height: 1.65;
+  --sl-line-height-headings: 1.3;
+  --sl-nav-height: 4rem;
+  --sl-sidebar-width: 15rem;
+  --sl-content-width: 42rem;
+  --sl-content-pad-x: 3rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+@utility dialog-motion {
+  @apply transition-[opacity,scale] duration-200 ease-[cubic-bezier(.22,1.2,.36,1)] motion-reduce:transition-none;
+
+  &[data-starting-style] {
+    @apply scale-[.975] opacity-0;
+  }
+
+  &[data-ending-style] {
+    @apply scale-[.99] opacity-0 duration-100 ease-out;
+  }
+}
+
+@utility scrollbar-brand {
+  scrollbar-width: thin;
+  scrollbar-color: var(--design-scrollbar-thumb) transparent;
+
+  &:hover,
+  &:focus-within {
+    scrollbar-color: var(--design-scrollbar-thumb-engaged) transparent;
+  }
+
+  @media (forced-colors: active) {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+  }
+}
+
+/* Starlight and the code renderer own this markup; adapt it with the same Tailwind roles. */
+.page > .header {
+  @apply pointer-events-none border-b-0 bg-canvas backdrop-blur-none;
+  view-transition-name: docs-header;
+}
+
+.docs-header > * {
+  @apply pointer-events-auto;
+}
+
+.sidebar-pane {
+  @apply scrollbar-brand overscroll-contain border-r-0 min-[50rem]:[clip-path:inset(0)];
+  view-transition-name: docs-navigation;
+}
+
+.sidebar-content {
+  @apply px-5! py-7! mobile:p-6!;
+}
+
+.content-panel {
+  @apply py-7 mobile:py-6;
+}
+.content-panel + .content-panel {
+  @apply border-t-0 pt-0;
+}
+
+.sl-container > :is(h1, .article-summary) {
+  @apply mt-3;
+}
+
+h1,
+h2,
+h3 {
+  @apply font-medium tracking-tight;
+}
+
+.sl-markdown-content {
+  @apply text-(length:--sl-text-body) leading-[1.65] wrap-anywhere;
+}
+.sl-markdown-content > * + * {
+  @apply mt-4;
+}
+
+.sl-markdown-content .sl-heading-wrapper > :is(h2, h3, h4, h5, h6) {
+  @apply m-0;
+}
+.sl-markdown-content .sl-heading-wrapper.level-h2 {
+  @apply mt-7;
+}
+.sl-markdown-content .sl-heading-wrapper.level-h3 {
+  @apply mt-6;
+}
+.sl-markdown-content .sl-heading-wrapper:is(.level-h4, .level-h5, .level-h6) {
+  @apply mt-5;
+}
+.sl-markdown-content .sl-heading-wrapper + * {
+  @apply mt-3;
+}
+.sl-markdown-content > .sl-heading-wrapper:first-child,
+.guide-steps > li > .sl-heading-wrapper:first-child {
+  @apply mt-0;
+}
+
+.guide-steps > li > :last-child {
+  @apply mb-0;
+}
+
+.sl-markdown-content a {
+  @apply underline decoration-link/35 underline-offset-4 hover:decoration-link;
+}
+.sl-markdown-content strong {
+  @apply font-medium text-primary;
+}
+.sl-markdown-content :where(ul) {
+  @apply list-disc pl-6;
+}
+.sl-markdown-content :where(ol) {
+  @apply list-decimal pl-6;
+}
+.sl-markdown-content :where(li + li) {
+  @apply mt-1;
+}
+
+.sl-markdown-content table {
+  @apply max-w-full scrollbar-brand overscroll-x-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary;
+}
+.sl-markdown-content :is(th, td) {
+  @apply px-4 py-3 text-[13px]/5 mobile:min-w-40 mobile:text-sm/6;
+}
+
+.sl-markdown-content code:not(pre code) {
+  @apply rounded-control border border-border bg-panel px-[.3em] py-[.1em] text-[.9em];
+}
+.sl-markdown-content pre {
+  @apply max-w-full scrollbar-brand;
+}
+
+.right-sidebar {
+  @apply scrollbar-brand border-l-0;
+}
+.right-sidebar-panel {
+  @apply pt-9;
+}
+.right-sidebar-panel h2 {
+  @apply text-[11px]/[1.5] font-normal tracking-normal text-secondary normal-case;
+}
+.right-sidebar-panel a {
+  @apply py-1.5 text-xs/normal;
+}
+
+.pagination-links {
+  @apply gap-3;
+}
+.pagination-links a {
+  @apply relative rounded-none border-border p-4 text-[11px] shadow-none transition-colors duration-160 hover:border-secondary hover:bg-primary/6;
+}
+.pagination-links .link-title {
+  @apply text-[13px] font-medium;
+}
+
+.sl-markdown-content .starlight-aside {
+  @apply my-5 rounded-none border border-l-2 border-border border-l-link bg-panel p-4 text-[13px]/5 text-secondary;
+}
+.sl-markdown-content .starlight-aside__title {
+  @apply m-0 flex items-start gap-2 text-[13px]/5 font-semibold text-primary;
+}
+.sl-markdown-content .starlight-aside__icon {
+  @apply mt-0.5 size-4 shrink-0 text-link;
+}
+.sl-markdown-content .starlight-aside__content {
+  @apply mt-2 text-[13px]/5 font-normal;
+}
+.sl-markdown-content .starlight-aside__content > :first-child {
+  @apply mt-0;
+}
+.sl-markdown-content .starlight-aside__content > :last-child {
+  @apply mb-0;
+}
+.sl-markdown-content .starlight-aside__content > * + * {
+  @apply mt-3;
+}
+.sl-markdown-content .starlight-aside--caution {
+  @apply border-l-attention;
+}
+.starlight-aside--caution .starlight-aside__icon {
+  @apply text-attention;
+}
+.sl-markdown-content .starlight-aside--danger {
+  @apply border-l-negative;
+}
+.starlight-aside--danger .starlight-aside__icon {
+  @apply text-negative;
+}
+.sl-markdown-content .starlight-aside--tip {
+  @apply border-l-positive;
+}
+.starlight-aside--tip .starlight-aside__icon {
+  @apply text-positive;
+}
+
+.sl-link-card {
+  @apply rounded-none bg-transparent shadow-none;
+}
+
+.sl-menu-button {
+  @apply pointer-events-auto items-center justify-center rounded-control border border-border bg-canvas p-0 text-secondary shadow-none hover:bg-primary/6 hover:text-primary active:bg-primary/8 mobile:size-11;
+}
+
+.sl-menu-button svg {
+  @apply size-3.5;
+}
+
+@media (width < 50rem) {
+  [data-has-sidebar] .page > .header {
+    @apply pr-[calc(var(--sl-nav-pad-x)+var(--sl-menu-button-size)+12px)];
+  }
+}
+
+/* Native popovers need discrete display/overlay transitions to keep their exit visible. */
+.sidebar-pane[popover] {
+  @apply origin-top dialog-motion scale-[.99] opacity-0 transition-[opacity,scale,display,overlay] transition-discrete duration-100 ease-out;
+}
+.sidebar-pane[popover]:popover-open {
+  @apply scale-100 opacity-100 duration-200 ease-[cubic-bezier(.22,1.2,.36,1)];
+
+  @starting-style {
+    @apply scale-[.975] opacity-0;
+  }
+}
+
+.release-path {
+  @apply relative my-6 border-y border-border pt-5 pb-4;
+}
+.sl-markdown-content .release-path ol {
+  @apply m-0 grid list-none grid-cols-3 gap-5 p-0 max-[35rem]:gap-3;
+}
+.release-path li {
+  @apply relative m-0! grid gap-1 pt-3 before:absolute before:inset-x-0 before:top-0 before:h-px before:origin-left before:bg-border after:absolute after:-top-0.5 after:left-0 after:size-1 after:bg-primary;
+}
+.release-path strong {
+  @apply text-sm;
+}
+.release-path li > span:last-child {
+  @apply text-[11px] max-[35rem]:text-[10px];
+}
+.release-path .path-index,
+.release-path figcaption {
+  @apply font-mono text-[10px]/[1.6] text-secondary;
+}
+.release-path figcaption {
+  @apply mt-4;
+}
+
+.sl-markdown-content .start-paths {
+  @apply grid grid-cols-2 gap-0 border-y border-border mobile:grid-cols-1;
+}
+.sl-markdown-content .start-paths a {
+  @apply relative m-0 flex min-h-24 flex-col justify-center gap-1.5 py-4 pr-7 text-xs/[1.6] text-secondary no-underline after:absolute after:top-4 after:right-3 after:text-secondary after:content-['↗'];
+}
+.start-paths a:nth-child(even) {
+  @apply border-l border-border pl-5 mobile:border-l-0 mobile:pl-0;
+}
+.start-paths a:nth-child(n + 3),
+.start-paths a + a {
+  @apply mobile:border-t mobile:border-border;
+}
+.start-paths a:nth-child(n + 3) {
+  @apply border-t border-border;
+}
+.start-paths strong {
+  @apply text-[13px];
+}
+
+.sl-markdown-content .guide-steps {
+  @apply list-none p-0 [counter-reset:guide];
+}
+.guide-steps > li {
+  @apply relative m-0 border-l border-border pb-7 pl-9 [counter-increment:guide] last:border-transparent last:pb-0 max-sm:pl-7;
+}
+.guide-steps > li::before {
+  @apply absolute top-0 -left-3 w-6 bg-canvas text-center font-mono text-[11px]/6 text-secondary;
+  content: counter(guide, decimal-leading-zero);
+}
+.sl-markdown-content .guide-steps h3 {
+  @apply mt-0;
+}
+.guide-steps p {
+  @apply mt-3;
+}
+
+.guide-outcome {
+  @apply border-l-2 border-link bg-panel px-4 py-3 text-xs;
+}
+
+.evidence-path {
+  @apply my-6 grid grid-cols-[1fr_24px_1fr] gap-4 border-y border-border py-5 max-[35rem]:grid-cols-1;
+}
+.evidence-path > div {
+  @apply flex flex-col gap-2;
+}
+.evidence-label,
+.evidence-path figcaption {
+  @apply text-[11px]/[1.5] text-secondary;
+}
+.evidence-path p {
+  @apply m-0 text-xs;
+}
+.evidence-connector {
+  @apply self-center text-secondary max-[35rem]:rotate-90 max-[35rem]:justify-self-start;
+}
+.evidence-path figcaption {
+  @apply col-span-full;
+}
+
+.sl-markdown-content .sdk-choices {
+  @apply my-6 grid grid-cols-1 gap-3 min-[60rem]:grid-cols-3;
+}
+.sl-markdown-content .sdk-choices a {
+  @apply relative flex min-h-36 flex-col items-start justify-start gap-3 border border-border bg-panel p-5 text-primary no-underline transition-colors duration-160 hover:border-secondary hover:bg-primary/6;
+}
+.sl-markdown-content .sdk-choices strong {
+  @apply flex w-full items-center justify-between text-lg font-medium;
+}
+.sdk-choices strong span {
+  @apply text-xs text-secondary;
+}
+.sdk-choices > a > span {
+  @apply text-xs text-secondary;
+}
+.sdk-choices .sdk-choice-kind {
+  @apply text-[11px];
+}
+
+.expressive-code .frame {
+  @apply rounded-none! border border-border bg-panel shadow-none;
+}
+.expressive-code .frame > .header {
+  @apply m-0 flex h-10 min-h-10 items-center rounded-none border-b border-border pr-25 pl-4 text-secondary [background:transparent] pointer-coarse:min-h-13 mobile:min-h-13;
+}
+.expressive-code .frame > .header::before,
+.expressive-code .frame > .header::after,
+.expressive-code .frame > .header .title::after,
+.expressive-code .copy button > div {
+  @apply hidden;
+}
+.expressive-code .frame > .header .title {
+  @apply m-0 border-0 bg-transparent p-0 font-mono text-xs/[1.35] font-normal text-secondary;
+}
+.expressive-code .frame pre {
+  @apply border-0 bg-panel focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary;
+}
+
+.expressive-code .copy {
+  @apply top-1 right-1 bottom-auto left-auto;
+}
+.expressive-code .copy button {
+  @apply relative inline-flex h-8 w-24 items-center justify-center gap-2 rounded-control border-0 bg-transparent px-2.5 font-quattro text-[13px]/[1.35] font-normal text-secondary opacity-100 hover:bg-primary/6 hover:text-primary pointer-coarse:min-h-11 mobile:min-h-11;
+}
+.expressive-code .copy button::before {
+  @apply static block size-4 rounded-none border-0 bg-current opacity-100 content-[''];
+  mask: url("../assets/icons/copy.svg") center/contain no-repeat;
+}
+.expressive-code .copy button::after {
+  @apply static m-0 bg-transparent leading-[1.35] content-['Copy'];
+  mask: none;
+}
+.expressive-code .copy:has(.feedback.show) button::before {
+  @apply text-link;
+  mask-image: url("../assets/icons/check.svg");
+}
+.expressive-code .copy:has(.feedback.show) button::after {
+  @apply content-['Copied'];
+}
+.expressive-code .copy > [aria-live] {
+  @apply sr-only;
+}
+
+@media (width < 50rem) {
+  :root,
+  :root[data-theme] {
+    --sl-content-pad-x: 24px;
+    --text-reading-body: 16px;
+    --text-reading-body--line-height: 1.625;
+    --sl-text-h1: 24px;
+    --sl-menu-button-size: 44px;
+  }
+}
+@media (min-width: 72rem) {
+  .right-sidebar-container {
+    @apply w-70 shrink-0;
+  }
+  [data-has-sidebar][data-has-toc] .main-pane {
+    @apply w-[calc(100%-280px)];
+  }
+  .right-sidebar {
+    @apply w-70;
+  }
+  .right-sidebar-panel {
+    @apply px-7;
+  }
+  .right-sidebar-panel .sl-container,
+  .right-sidebar .reading-guide {
+    @apply w-56 max-w-56;
+  }
+  .page > .header {
+    @apply pr-7 pl-5 [background:linear-gradient(var(--color-canvas)_82%,transparent)];
+  }
+  .main-pane .content-panel > .sl-container {
+    @apply mx-auto;
+  }
+}
+
+/* Routing stays native; GSAP animates the mounted article without fading the shell. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-group(docs-selection) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}
+
+.guide-steps .sl-heading-wrapper + *,
+.guide-steps p + .expressive-code {
+  @apply mt-3;
+}
+
+.main-pane main {
+  @apply font-reading;
+}
+.sl-markdown-content .level-h2 > h2 {
+  @apply text-reading-section;
+}
+.sl-markdown-content .level-h3 > h3 {
+  @apply text-reading-subsection;
+}
+.sl-markdown-content {
+  @apply text-reading-body;
+}
+.sdk-choices .sdk-choice-kind {
+  @apply font-mono;
+}

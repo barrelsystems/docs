@@ -55,6 +55,13 @@ jobs:
             exit 1
           fi
 
+      # astro:content types are generated on demand (e.g. by `astro build`), so a
+      # fresh checkout has none yet; without this, type-aware lint rules see
+      # getCollection() as untyped and the run diverges from a local one with a
+      # warm .astro/ cache.
+      - name: Generate content types
+        run: pnpm exec astro sync
+
       - name: Format check
         run: pnpm format:check
 
@@ -64,20 +71,29 @@ jobs:
       - name: Spelling
         run: pnpm check:spelling
 
-      - name: Check links in source Markdown
-        run: pnpm check:docs-links
+      - name: Snippets
+        run: pnpm check:snippets
+
+      - name: Test
+        run: pnpm test
 
       - name: Build
         run: pnpm build
+        env:
+          PUBLIC_POSTHOG_PROJECT_TOKEN: phc_docs_browser_test
+          PUBLIC_POSTHOG_HOST: https://us.i.posthog.com
+
+      - name: Install browser
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Browser tests
+        run: pnpm test:browser
 
       - name: Check links in built site
         run: pnpm check:links
 
-  # Secrets are only ever reachable here, never from the verify job above, so
-  # a PR from a fork (which GitHub already denies repo secrets to) can't
-  # reach them even if this job's trigger condition were ever loosened. The
-  # `release` environment additionally gates this on required reviewers and
-  # a branch restriction, configured in the repo's own GitHub settings.
+  # Verification never receives deployment secrets. The release environment
+  # separately enforces reviewer approval and its configured branch restriction.
   deploy:
     needs: verify
     if: github.ref == 'refs/heads/master' && github.event_name == 'push'
@@ -103,8 +119,30 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Require diagnostics upload configuration
+        run: |
+          test -n "$SENTRY_AUTH_TOKEN"
+          test -n "$SENTRY_ORG"
+          test -n "$SENTRY_PROJECT"
+          test -n "$PUBLIC_SENTRY_DSN"
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
+          PUBLIC_SENTRY_DSN: ${{ vars.PUBLIC_SENTRY_DSN }}
+
       - name: Build
         run: pnpm build
+        env:
+          PUBLIC_SOCIAL_IMAGE_URL: ${{ vars.PUBLIC_SOCIAL_IMAGE_URL }}
+          PUBLIC_CF_BEACON_TOKEN: ${{ vars.PUBLIC_CF_BEACON_TOKEN }}
+          PUBLIC_SENTRY_DSN: ${{ vars.PUBLIC_SENTRY_DSN }}
+          PUBLIC_SENTRY_RELEASE: docs@${{ github.sha }}
+          PUBLIC_POSTHOG_PROJECT_TOKEN: ${{ vars.PUBLIC_POSTHOG_PROJECT_TOKEN }}
+          PUBLIC_POSTHOG_HOST: ${{ vars.PUBLIC_POSTHOG_HOST }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
       - name: Deploy
         run: pnpm cf:deploy

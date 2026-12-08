@@ -42,8 +42,10 @@ Run these before opening a PR; CI runs the same checks:
 pnpm format:check
 pnpm lint
 pnpm check:spelling
-pnpm check:docs-links
+pnpm test
 pnpm build
+pnpm exec playwright install chromium
+pnpm test:browser
 pnpm check:links
 ```
 
@@ -51,7 +53,7 @@ pnpm check:links
 
 Open your PR against `master`, not `main`. Keep PRs focused on a single
 change, and explain the "why" in the description, not just the "what".
-Page copy and docs-only UI components follow the approved design file — see
+Page copy and docs-only UI components follow the approved design file. See
 [AGENTS.md](AGENTS.md).
 
 ## Code of conduct

@@ -1,0 +1,7 @@
+{
+  // Typographic apostrophes are intentional in page copy.
+  "editor.unicodeHighlight.allowedCharacters": { "’": true },
+  "css.lint.validProperties": ["corner-shape"],
+  "js/ts.experimental.useTsgo": true,
+  "js/ts.preferGoToSourceDefinition": true
+}

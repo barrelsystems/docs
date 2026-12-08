@@ -1,0 +1,23 @@
+---
+import DefaultFooter from "@astrojs/starlight/components/Footer.astro";
+
+const issue = new URL("https://github.com/barrelsystems/docs/issues/new");
+issue.searchParams.set("title", "Documentation: " + Astro.locals.starlightRoute.entry.data.title);
+issue.searchParams.set(
+  "body",
+  "Page: https://barrel.codes" + Astro.url.pathname + "\n\nWhat needs to change?\n",
+);
+---
+
+<DefaultFooter />
+<nav
+  class="docs-footer mt-6 flex flex-wrap gap-x-5 gap-y-3 border-t border-border py-4 text-[11px]/[1.5] [&_a]:text-secondary [&_a:hover]:text-primary"
+  aria-label="Documentation help and resources"
+>
+  <a href="mailto:hello@barrel.codes">Get help</a>
+  <a href={issue.href}>Report an issue</a>
+  <a href="https://github.com/barrelsystems">GitHub</a>
+  <a href="/docs/llms.txt" data-astro-reload>
+    Documentation index
+  </a>
+</nav>

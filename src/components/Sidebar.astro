@@ -1,0 +1,24 @@
+---
+import SidebarPersister from "@astrojs/starlight/components/SidebarPersister.astro";
+import NavigationList from "./NavigationList.astro";
+
+const { sidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="docs-navigation">
+  <SidebarPersister>
+    <NavigationList entries={sidebar} />
+  </SidebarPersister>
+</div>
+
+<nav
+  aria-label="Documentation shortcuts"
+  class="mt-6 hidden border-t border-border pt-4 mobile:block"
+>
+  <a
+    href="https://console.barrel.codes"
+    class="flex min-h-11 items-center justify-between rounded-control px-3 font-quattro text-sm text-secondary hover:bg-primary/6 hover:text-primary hover:no-underline"
+  >
+    Open console <span aria-hidden="true">↗</span>
+  </a>
+</nav>

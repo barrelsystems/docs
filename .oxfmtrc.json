@@ -1,4 +1,7 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
-  "astro": true
+  "astro": true,
+  "sortTailwindcss": {
+    "stylesheet": "src/styles/docs.css"
+  }
 }

@@ -1,0 +1,16 @@
+---
+import DefaultPageFrame from "@astrojs/starlight/components/PageFrame.astro";
+import RecoveryPage from "./RecoveryPage.astro";
+
+const missing = Astro.locals.starlightRoute.entry.id === "404";
+---
+
+{missing ? (
+  <RecoveryPage />
+) : (
+  <DefaultPageFrame>
+    <slot name="header" slot="header" />
+    <slot name="sidebar" slot="sidebar" />
+    <slot />
+  </DefaultPageFrame>
+)}

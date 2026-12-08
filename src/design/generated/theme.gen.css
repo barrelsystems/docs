@@ -1,0 +1,86 @@
+/* Generated brand roles. */
+@theme {
+  /* surface/account-avatar */
+  --color-account-avatar: rgb(95.686% 85.098% 63.529%);
+  /* action/primary-background */
+  --color-action-primary: rgb(98.431% 96.078% 91.373%);
+  /* navigation/active-indicator */
+  --color-active-indicator: rgb(95.686% 96.078% 95.686%);
+  /* feedback/attention, status/attention-ring, status/held */
+  --color-attention: rgb(92.941% 78.824% 60.392%);
+  /* surface/avatar */
+  --color-avatar: rgb(17.255% 19.608% 22.353%);
+  /* badge/channel-background */
+  --color-badge-channel: rgb(9.4118% 12.941% 17.255%);
+  /* badge/lifecycle-background */
+  --color-badge-lifecycle: rgb(12.941% 14.118% 15.686%);
+  /* border/default, border/divider */
+  --color-border: rgb(15.686% 17.647% 17.255%);
+  /* border/panel, border/header-rule (@ 45% at the call site) */
+  --color-border-panel: rgb(45.49% 46.667% 45.882%);
+  /* border/subtle */
+  --color-border-subtle: rgb(11.765% 14.51% 13.725%);
+  /* background/canvas */
+  --color-canvas: rgb(3.1373% 5.098% 4.7059%);
+  /* border/corner (@ 80% at the call site) */
+  --color-corner: rgb(85.098% 86.275% 85.49%);
+  /* data/inactive */
+  --color-data-inactive: rgb(22.745% 23.922% 25.882%);
+  /* data/muted */
+  --color-data-muted: rgb(44.314% 45.882% 47.451%);
+  /* data/muted/2 */
+  --color-data-muted-2: rgb(33.333% 34.51% 36.471%);
+  /* data/primary */
+  --color-data-primary: rgb(95.686% 96.078% 95.686%);
+  /* border/inset, @ 40% at the call site */
+  --color-inset: rgb(18.824% 20% 19.216%);
+  /* surface/keyboard-hint */
+  --color-keyboard-hint: rgb(16.078% 17.647% 18.039%);
+  /* text/link */
+  --color-link: rgb(66.275% 81.569% 98.039%);
+  /* brand/logomark */
+  --color-logomark: rgb(97.647% 98.039% 98.431%);
+  /* feedback/negative, status/failure-ring */
+  --color-negative: rgb(100% 45.49% 43.137%);
+  /* status/neutral */
+  --color-neutral: rgb(46.667% 49.02% 47.843%);
+  /* status/neutral-ring, status/observed */
+  --color-observed: rgb(95.686% 96.078% 95.686%);
+  /* text/on-primary, icon/on-primary */
+  --color-on-primary: rgb(3.1373% 5.098% 4.7059%);
+  /* surface/panel */
+  --color-panel: rgb(4.7059% 6.6667% 6.6667%);
+  /* text/placeholder */
+  --color-placeholder: rgb(58.823% 61.961% 60.392%);
+  /* feedback/positive */
+  --color-positive: rgb(50.196% 94.118% 82.353%);
+  /* text/primary, icon/primary */
+  --color-primary: rgb(95.686% 96.078% 95.686%);
+  /* surface/row-overlay, @ 1.18% opacity at the call site */
+  --color-row-overlay: rgb(100% 100% 100%);
+  /* text/secondary, icon/secondary */
+  --color-secondary: rgb(69.412% 70.98% 70.588%);
+  /* navigation/selected */
+  --color-selected: rgb(8.2353% 10.588% 9.8039%);
+  /* Existing floating-surface shadow, shared by tooltip silhouette and label surfaces */
+  --color-shadow: rgb(0% 0% 0% / 0.6);
+  /* Interface text family */
+  --font-quattro: "iA Writer Quattro V", "iA Writer Quattro V fallback", "Arial", sans-serif;
+  /* Identifiers, hashes, checksums, table headings */
+  --font-mono: "iA Writer Mono V", "iA Writer Mono V fallback", "Courier New", monospace;
+  --spacing-space-0: 0px;
+  --spacing-space-4: 4px;
+  --spacing-space-6: 6px;
+  --spacing-space-8: 8px;
+  --spacing-space-12: 12px;
+  --spacing-space-16: 16px;
+  --spacing-space-20: 20px;
+  --spacing-space-24: 24px;
+  --radius-avatar: 100px;
+  --radius-control: 4px;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  /* Barrel / Loading / Signal tick phase */
+  --duration-loading-signal-step: 300ms;
+  /* Loading phase handoff follows each 300ms hold. */
+  --duration-loading-signal-transition: 120ms;
+}

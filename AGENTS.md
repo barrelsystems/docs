@@ -68,6 +68,6 @@ unrelated top-level statements.
 Dev server: `pnpm dev`. Build (type-checks content, then builds): `pnpm build`.
 Preview the built output: `pnpm preview`. Lint: `pnpm lint`. Format check:
 `pnpm format:check`. Spell-check content: `pnpm check:spelling`. Link-check
-source Markdown: `pnpm check:docs-links`. Link-check the built site:
-`pnpm check:links`. Deploy (CI only, needs `CLOUDFLARE_API_TOKEN` and
-`CLOUDFLARE_ACCOUNT_ID`): `pnpm cf:deploy`.
+the built site: `pnpm check:links`. Validate fenced code snippets in content:
+`pnpm check:snippets`. Deploy (CI only, needs
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`): `pnpm cf:deploy`.

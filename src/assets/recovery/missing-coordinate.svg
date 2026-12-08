@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="680" height="408" viewBox="0 0 680 408" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Etching / Missing coordinate">
+<path id="Calibration / horizontal" opacity="0.22" d="M68 204H204M476 204H612" stroke-width="1.7" stroke="#B1B5B4"/>
+<path id="Calibration / vertical" opacity="0.22" d="M340 44.2V107.1M340 300.9V363.8" stroke-width="1.7" stroke="#B1B5B4"/>
+<path id="Registration / four corners" opacity="0.55" d="M214.2 136V117.3H232.9M447.1 117.3H465.8V136M214.2 272V290.7H232.9M447.1 290.7H465.8V272" stroke-width="1.7" stroke="#F4F5F4"/>
+<path id="Aperture / missing upper-right segment" opacity="0.88" d="M425 170L470.9 197.2L340 272L209.1 197.2L340 122.4L391 151.3" stroke-width="2.38" stroke="#F4F5F4"/>
+<path id="Recess / second machining edge" opacity="0.5" d="M209.1 217.6L340 292.4L470.9 217.6" stroke-width="1.7" stroke="#B1B5B4"/>
+<path id="Coordinate / almost registered" opacity="0.8" d="M317.9 197.2H336.6V176.8M348.5 204H368.9V224.4" stroke-width="1.7" stroke="#F4F5F4"/>
+<path id="Missing edge / faint construction guide" opacity="0.2" d="M391 151.3L425 170" stroke-width="1.7" stroke="#B1B5B4"/>
+</g>
+</svg>

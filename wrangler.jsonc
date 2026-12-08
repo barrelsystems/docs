@@ -4,7 +4,7 @@
   // org), so this name carries the brand.
   "name": "barrel-docs",
   "compatibility_date": "2026-12-07",
-  // Pure static-assets Worker — Starlight builds to static HTML, no
+  // Pure static-assets Worker: Starlight builds to static HTML, no
   // server-rendered script needed. The root domain's own Worker (a
   // separate repo) routes /docs* here.
   "assets": {

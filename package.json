@@ -6,28 +6,56 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check && astro build --force",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "oxlint --disable-nested-config --max-warnings=0 .",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "check:links": "linkinator docs --server-root dist --recurse --skip \"^https://barrel\\.codes\"",
-    "check:docs-links": "linkinator \"**/*.md\" --markdown --skip \"^https://\"",
+    "check:snippets": "node scripts/snippets/check.ts",
     "check:spelling": "cspell --no-progress \"src/**\"",
-    "cf:deploy": "wrangler deploy"
+    "cf:deploy": "wrangler deploy",
+    "test": "node --test tests/*.test.ts src/lib/*/*.test.ts scripts/snippets/*.test.ts",
+    "test:browser": "playwright test"
   },
   "dependencies": {
+    "@astrojs/react": "7.1.0",
     "@astrojs/starlight": "^0.43.2",
+    "@base-ui/react": "^1.9.0",
+    "@sentry/browser": "11.10.0",
+    "@tanstack/react-query": "5.104.5",
     "astro": "^7.3.6",
+    "cn": "^0.5.2",
+    "effect": "4.1.4",
+    "gsap": "^3.15.1",
+    "posthog-js": "^1.457.12",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "sharp": "^0.35.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@astrojs/markdown-satteri": "0.4.10",
+    "@axe-core/playwright": "^4.14.1",
+    "@barrel-kit/electron": "0.1.0-beta.1",
+    "@playwright/test": "^1.65.2",
+    "@sentry/bundler-plugins": "11.10.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "astro-vtbot": "3.1.0",
     "cspell": "^10.4.0",
+    "fontaine": "^1.1.0",
     "linkinator": "^8.1.0",
     "oxfmt": "0.73.0",
     "oxlint": "1.88.0",
+    "oxlint-tsgolint": "7.0.2004",
+    "satteri": "0.11.7",
+    "starlight-typedoc": "^0.23.3",
+    "tailwindcss": "^4.3.5",
+    "typed-query-selector": "^2.12.0",
+    "typedoc": "0.28.20",
     "typescript": "6.0.3",
     "wrangler": "^4.171.0"
   },
@@ -43,7 +71,14 @@
     ],
     "overrides": {
       "glob": "^14.0.6",
-      "minimatch": "^11.0.8"
+      "minimatch@>=11": "^11.0.11",
+      "typedoc@0.28.20>minimatch": "^11.0.11"
+    },
+    "ignoredBuiltDependencies": [
+      "core-js"
+    ],
+    "patchedDependencies": {
+      "typedoc@0.28.20": "patches/typedoc@0.28.20.patch"
     }
   }
 }

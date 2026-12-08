@@ -55,6 +55,13 @@ jobs:
             exit 1
           fi
 
+      # astro:content types are generated on demand (e.g. by `astro build`), so a
+      # fresh checkout has none yet; without this, type-aware lint rules see
+      # getCollection() as untyped and the run diverges from a local one with a
+      # warm .astro/ cache.
+      - name: Generate content types
+        run: pnpm exec astro sync
+
       - name: Format check
         run: pnpm format:check
 

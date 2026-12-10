@@ -36,7 +36,7 @@ irm https://barrel.codes/install.ps1 | iex
 Install the same CLI through the npm registry:
 
 ```sh
-npm install --global @barrel-kit/cli@0.1.0-beta.1
+npm install --global @barrel-kit/cli
 ```
 
 The installers verify downloads before installing the CLI. Follow their PATH instructions if your terminal cannot find `barrel`.
@@ -114,10 +114,10 @@ The default directory is `~/.local/bin` on macOS/Linux or `%LOCALAPPDATA%\Barrel
 The npm package also works with pnpm, Yarn and Bun. For example, run without a global installation:
 
 ```sh
-npx @barrel-kit/cli@0.1.0-beta.1 --help
-pnpm dlx @barrel-kit/cli@0.1.0-beta.1 --help
-yarn dlx @barrel-kit/cli@0.1.0-beta.1 --help
-bunx @barrel-kit/cli@0.1.0-beta.1 --help
+npx @barrel-kit/cli --help
+pnpm dlx @barrel-kit/cli --help
+yarn dlx @barrel-kit/cli --help
+bunx @barrel-kit/cli --help
 ```
 
 Interactive commands may show an update notice, checked at most once per day. CI, JSON output and commands without an interactive terminal skip that check. Set `BARREL_NO_UPDATE_CHECK=1` to disable it. Update through your original package manager or download a new binary from [GitHub Releases](https://github.com/barrelsystems/cli/releases); the CLI never replaces itself.

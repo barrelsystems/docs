@@ -25,7 +25,7 @@ Barrel's SDK is a Rust utility. Initialize it in your native application; forwar
 ### Install
 
 ```sh
-cargo add tauri-plugin-barrel-kit --git https://github.com/barrelsystems/sdk-tauri --branch master
+cargo add tauri-plugin-barrel-kit
 ```
 
 </li>
@@ -70,7 +70,7 @@ The [Tauri example](https://github.com/barrelsystems/sdk-tauri/tree/master/examp
 
 Launch your app and look for its installation in Fleet. Confirm your project, channel, and app version before registering the next release.
 
-Read the [crate reference](https://docs.rs/tauri-plugin-barrel-kit/0.1.0-beta.1/tauri_plugin_barrel_kit/) for configuration and native APIs. Native Windows and Linux compatibility verification remains in progress.
+Read the [crate reference](https://docs.rs/tauri-plugin-barrel-kit/latest/tauri_plugin_barrel_kit/) for configuration and native APIs. Native Windows and Linux compatibility verification remains in progress.
 
 </li>
 </ol>

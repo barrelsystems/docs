@@ -3,7 +3,7 @@ title: "Investigate installations"
 description: "Find an installation that needs attention, then follow its update history."
 ---
 
-Start in **Fleet** when you want to know which installations need a closer look. Your selected project and channel define the population.
+Start in **Fleet** when you want to know which installations need a closer look. Your selected project and channel define the population. Choose **All channels** in the shared header selector to see the whole project, including installations whose managed channel has been deleted.
 
 ## Find the installation
 
@@ -17,7 +17,7 @@ Scan **Status**, **Current version**, and **Last seen**, then use the filters to
 
 ## Follow its history
 
-Open an installation to see reporting activity, properties, and release history. Expand a release journey to inspect its attempts and recorded stages.
+Open an installation to see its current version, reported channel, reporting activity, properties, and release history. The reported channel comes from the SDK and remains visible even if its managed channel has been deleted. Expand a release journey to inspect its attempts and recorded stages.
 
 A retry may be running even when an earlier attempt failed. Check the current status, then expand the history for the earlier error.
 
@@ -33,4 +33,10 @@ The activity chart shows recorded check-ins within the selected period. An empty
 
 ## Share your investigation
 
-Copy the installation link when discussing a problem with another developer. Anyone opening it still needs project access. If the evidence points to a release problem, [review its rollout controls](/docs/release-intelligence/rollout-controls/) before changing the rollout.
+Copy the installation link when discussing a problem with another developer. Anyone opening it still needs project access. If the evidence points to a release problem, inspect its update history and your native updater feed.
+
+## Delete a stale installation
+
+Open the installation and choose **Delete installation…**. Review the permanent-deletion confirmation before continuing. This removes the installation and its recorded reporting activity, update journeys, attempts, and errors. Release Insights totals may change.
+
+Deleting a record does not disconnect the SDK. A later report can create the installation again.

@@ -1,4 +1,5 @@
 // @ts-check
+import { copyFile } from "node:fs/promises";
 import { sentryVitePlugin } from "@sentry/bundler-plugins/vite";
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
@@ -60,12 +61,21 @@ export default defineConfig({
   // The domain route forwards /docs unchanged, so assets retain that directory.
   outDir: "./dist/docs",
   integrations: [
+    {
+      name: "asset-response-headers",
+      hooks: {
+        "astro:build:done": async ({ dir }) => {
+          // HTML keeps the /docs prefix; Workers reads header rules at the assets root above it.
+          await copyFile(new URL("_headers", dir), new URL("../_headers", dir));
+        },
+      },
+    },
     react(),
     starlight({
       title: "Barrel",
       titleDelimiter: "·",
       description:
-        "Documentation for Barrel’s desktop application infrastructure. Connect your SDK, control releases, and understand your installations.",
+        "Documentation for Barrel’s desktop application infrastructure. Keep your updater and hosting. Understand releases and installations from your app’s update reports.",
       favicon: "/favicon.svg",
       customCss: ["./src/styles/docs.css"],
       credits: false,
@@ -183,7 +193,6 @@ export default defineConfig({
             { label: "Overview", slug: "release-intelligence" },
             { label: "Quickstart", slug: "release-intelligence/quickstart" },
             { label: "Your first release", slug: "release-intelligence/first-release" },
-            { label: "Rollout controls", slug: "release-intelligence/rollout-controls" },
             { label: "Fleet & installations", slug: "release-intelligence/fleet" },
             { label: "Insights", slug: "release-intelligence/insights" },
             { label: "Troubleshooting", slug: "release-intelligence/troubleshooting" },

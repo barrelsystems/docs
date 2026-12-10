@@ -14,6 +14,8 @@ Initialize Barrel during startup, subscribe to updates, and let your app decide 
 - A Sparkle feed and verification key configured in your app's `Info.plist`.
 - Your project's [Project Token](/docs/platform/credentials/).
 
+Keep your appcast and artifact hosting. Barrel uses your existing Sparkle configuration, with update actions exposed through its native utility.
+
 ## Set up your app
 
 <ol class="guide-steps">
@@ -26,7 +28,7 @@ Add the package to your Swift package dependencies, then add the `BarrelKit` pro
 ```swift title="Package.swift"
 .package(
   url: "https://github.com/barrelsystems/sdk-swift",
-  exact: "0.1.0-beta.1"
+  branch: "master"
 )
 ```
 
@@ -35,7 +37,7 @@ Add the package to your Swift package dependencies, then add the `BarrelKit` pro
 
 ### Initialize
 
-Initialize from your app's native startup flow using the Project Token from the console.
+Initialize on the main actor during startup using the Project Token from the console. Barrel creates its own Sparkle updater and user driver; replace your existing Sparkle controller rather than starting both.
 
 ```swift title="Application startup"
 import BarrelKit
@@ -70,11 +72,42 @@ Keep the subscription alive while it is needed and remove it with `subscription.
 </li>
 <li>
 
+### Forward app termination
+
+Forward your application delegate's termination decision so Sparkle can finish applying a downloaded update:
+
+```swift
+func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+  BarrelKit.shared.updates.applicationShouldTerminate() ? .terminateNow : .terminateLater
+}
+```
+
+</li>
+<li>
+
 ### Verify the installation
 
 Launch the app and check Fleet for its current version. An installer handoff alone is not a successful relaunch; a later report of the target version confirms the change.
 
-See the [Swift application example](https://github.com/barrelsystems/sdk-swift/tree/v0.1.0-beta.1/Examples/SwiftApp) for initialization, subscriptions, and UI actions in context.
+See the [Swift application example](https://github.com/barrelsystems/sdk-swift/tree/master/Examples/SwiftApp) for initialization, subscriptions, and UI actions in context.
 
 </li>
 </ol>
+
+## Configure your existing updater
+
+Keep `SUFeedURL` and Sparkle's verification key in `Info.plist`. Omit `updateFeedURL` to use that appcast; private signing keys never belong in the app or Barrel configuration.
+
+| Option in `Updates.Config` | Default                     | Use it to                                              |
+| -------------------------- | --------------------------- | ------------------------------------------------------ |
+| `channel`                  | `"stable"`                  | Report your release track's key, not its console ID.   |
+| `updateFeedURL`            | `SUFeedURL`                 | Override the native appcast URL.                       |
+| `checkInInterval`          | `1800` seconds (30 minutes) | Adjust the nominal reporting and update-check cadence. |
+| `autoDownload`             | `true`                      | Set `false` to wait for a manual download.             |
+| `attributes`               | Empty                       | Attach application-defined reporting labels.           |
+
+The interval is clamped to 15 minutes–2 hours and staggered between installations. Launch, resume and foreground activity can trigger earlier checks. Native checks wait for an appropriate updater state; reportable state changes also trigger reporting. The channel label does not choose an appcast.
+
+Call update actions on the main actor and handle `Updates.ActionError` in your app's action handler. A completed apply call means installer handoff, not proof of a successful relaunch.
+
+[What Barrel reports and how to investigate it →](/docs/release-intelligence/#what-stays-with-you)

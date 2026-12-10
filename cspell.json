@@ -19,7 +19,10 @@
     "autocapture",
     "pageleave",
     "gsap",
-    "grotesk"
+    "grotesk",
+    "appcast",
+    "LOCALAPPDATA",
+    "bunx"
   ],
   "ignorePaths": ["src/assets/**/*.svg"]
 }

@@ -55,4 +55,4 @@ Open the [Barrel skill](https://mcp.barrel.codes/skill) and save it as `SKILL.md
 
 Use your client's current skill settings if its directory differs. Open a new agent session after saving the skill so it can be discovered.
 
-Your agent can now use Barrel tools with your account access. Review and confirm requests that change a rollout or delete resources.
+Your agent can now use Barrel tools with your account access. Review and confirm requests that delete resources.

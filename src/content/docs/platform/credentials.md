@@ -5,11 +5,12 @@ description: "Use Project Tokens in your app and Service Tokens in automation."
 
 Barrel separates the value shipped in an application from the secret that authorizes management actions. Choose the credential for where the code runs.
 
-| Credential    | Use it for                               | Where it belongs             |
-| ------------- | ---------------------------------------- | ---------------------------- |
-| Project Token | SDK reporting and project identification | Your distributed application |
-| Service Token | Authorized automation within one project | A server or CI secret store  |
-| Session       | Your interactive account access          | Browser or signed-in CLI     |
+| Credential      | Use it for                               | Where it belongs                |
+| --------------- | ---------------------------------------- | ------------------------------- |
+| Project Token   | SDK reporting and project identification | Your distributed application    |
+| Service Token   | Authorized automation within one project | A server or CI secret store     |
+| Personal Token  | Your interactive CLI access              | A signed-in development machine |
+| Browser session | Your console access                      | Your signed-in browser          |
 
 ## Project Tokens
 
@@ -27,4 +28,6 @@ Delete a Service Token when it is no longer needed or may have been exposed. Upd
 
 ## Sessions
 
-Use `barrel login` for interactive CLI access. Review and revoke sessions from account settings when you no longer recognize or need them. Revoking browser sessions invalidates their authorized API access; signing out only on one device is not a substitute for reviewing other sessions.
+Use `barrel login` for interactive CLI access. In **Settings → Sessions**, delete a personal token when you no longer recognize or need it. Deletion is permanent and stops access immediately; run `barrel login` again to create a new token. Already-revoked tokens can be deleted too.
+
+Browser sign-ins are listed separately. Revoke a browser session to invalidate its authorized API access. Sign in again using the offered magic link if browser-session management requires a recent sign-in.

@@ -24,7 +24,7 @@ Use electron-updater for macOS, Windows, and Linux, or Electron's built-in updat
 ### Install
 
 ```sh
-npm install @barrel-kit/electron@0.1.0-beta.1
+npm install github:barrelsystems/sdk-electron#master
 ```
 
 </li>
@@ -32,7 +32,7 @@ npm install @barrel-kit/electron@0.1.0-beta.1
 
 ### Initialize
 
-Call `init` in your main process before creating windows. Replace the token with your project's Project Token.
+Call `init` in your main process before creating windows. Replace your existing update-check loop with the SDK flow; keep your feed and signing configuration. Do not run a second updater loop or Squirrel startup handler.
 
 ```ts title="Main process"
 import { init, Updates } from "@barrel-kit/electron";
@@ -63,7 +63,7 @@ await Updates.download();
 await Updates.apply();
 ```
 
-Handle `Updates.ActionError` so your UI can explain a rejected or failed update action.
+Handle `Updates.ActionError` so your UI can explain a rejected or failed update action. Download resolves after verification; apply resolves at installer handoff if the process is still running. Neither proves a successful relaunch.
 
 </li>
 </ol>
@@ -72,11 +72,21 @@ Handle `Updates.ActionError` so your UI can explain a rejected or failed update 
 
 The SDK runs in the main process. If you use a renderer, expose only the operations it needs through your app-owned preload and IPC handlers. Do not expose arbitrary main-process calls.
 
-The [Builder and Forge examples](https://github.com/barrelsystems/sdk-electron/tree/v0.1.0-beta.1/examples) show that transport explicitly.
+The [Builder and Forge examples](https://github.com/barrelsystems/sdk-electron/tree/master/examples) show that transport explicitly.
 
 ## Configure reporting
 
-The default channel is `stable`. Keep it aligned with the channel you view in Barrel. Reports run periodically, so **Last seen** is not a live connection indicator.
+Keep the packaging tool's existing feed configuration, or supply `updates.updateFeedURL` to override it. `updates.channel` is a reported label, not a feed selector. Use your channel's key (for example, `stable`), not its console ID.
+
+| Option in `updates` | Default                        | Use it to                                              |
+| ------------------- | ------------------------------ | ------------------------------------------------------ |
+| `channel`           | `"stable"`                     | Match your application's release track.                |
+| `updateFeedURL`     | Existing updater configuration | Point the native updater at your feed.                 |
+| `checkInIntervalMs` | `1800000` (30 minutes)         | Adjust the nominal reporting and update-check cadence. |
+| `autoDownload`      | `true`                         | Set `false` to wait for `Updates.download()`.          |
+| `attributes`        | `{}`                           | Attach application-defined reporting labels.           |
+
+The interval is clamped to 15 minutes–2 hours and staggered between installations. Launch, resume and window focus can trigger earlier checks. Native checks wait for an appropriate updater state; reportable state changes also trigger reporting. **Last seen** is not a live connection indicator.
 
 :::note[Choose the updater for your controls]
 Automatic download defaults to enabled. The built-in updater cannot separate checking from downloading or expose download progress; choose electron-updater when you need those controls.
@@ -86,4 +96,6 @@ Automatic download defaults to enabled. The built-in updater cannot separate che
 
 Launch the app and open **Fleet** in the console. You should see its current version in the project and channel you configured.
 
-[View the generated Electron API reference →](/docs/reference/electron/)
+[Troubleshoot reporting and native updates →](/docs/release-intelligence/troubleshooting/)
+
+See the [generated Electron API reference](/docs/reference/electron/) for the full type signatures.

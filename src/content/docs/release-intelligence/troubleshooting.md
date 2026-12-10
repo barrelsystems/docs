@@ -5,11 +5,11 @@ description: "Start with what you can observe, then check the part of the update
 
 ## My installation has not appeared
 
-Check that SDK initialization runs in the native/main process. Confirm the Project Token, project, and channel, and make sure the app can reach Barrel. Initialization errors point to configuration problems and should be handled before you investigate reporting.
+Check that SDK initialization runs in the native/main process. Confirm the Project Token, project, and channel, and make sure the app can reach Barrel. Initialization errors point to configuration problems and should be handled before you investigate reporting. Enable the top-level `debug` option for local SDK diagnostics, then turn it off when you finish.
 
-## The installation is selected, but no update is available
+## My registered release is not available in the app
 
-Selection means Barrel permits the installation to receive the update. Your updater still needs a reachable feed and a matching artifact. Check its feed configuration, version, platform, architecture, signing requirements, and native updater errors.
+Registration records release metadata in Barrel. Your native updater still needs a reachable feed and a matching artifact. Check its feed configuration, version, platform, architecture, signing requirements, and native updater errors.
 
 ## The download completed, but the version did not change
 
@@ -30,3 +30,9 @@ Respect the server's `Retry-After` response. Avoid parallel registration loops. 
 ## I still need help
 
 Include your SDK version, framework, updater adapter, affected app version, and the relevant installation or release link when you [contact Barrel](mailto:hello@barrel.codes). Do not send Service Tokens, session credentials, private signing keys, or other secrets.
+
+## Update checks happen more often than I expected
+
+The check-in interval also drives scheduled native update checks, with a default of 30 minutes and a supported range of 15 minutes–2 hours. Launch and platform-specific foreground or resume events can trigger checks sooner. State changes can send reports without starting another feed check.
+
+Remove an existing parallel check loop when integrating Barrel. See your [framework guide](/docs/getting-started/choose-your-integration/) for the configuration names and native updater limits.

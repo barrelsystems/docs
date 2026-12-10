@@ -18,7 +18,6 @@ Send `POST /projects/{projectId}/releases` with a JSON body:
   "channelId": "your-channel-id",
   "version": "1.2.3",
   "releaseNotes": "Bug fixes and improvements",
-  "rampPercentage": 25,
   "artifacts": [
     {
       "filename": "MyApp-arm64.zip",
@@ -44,7 +43,3 @@ Replace the illustrative IDs, file size, and checksum with the actual values. Ar
 Keep an idempotency key stable for a retry of the same registration. Do not reuse it for a changed payload. The CLI exposes this as `--idempotency-key` and is the recommended starting point for retryable CI publishing.
 
 A 429 response means the request was rate limited. Respect `Retry-After` instead of retrying in a tight loop. Do not treat a validation failure as a transient network error.
-
-## Manage rollouts
-
-Project-scoped Service Tokens can perform supported Ramp, Hold, and Lift operations within their project. Use the [CLI commands](/docs/release-intelligence/rollout-controls/) for a complete supported workflow.

@@ -7,7 +7,9 @@ Sign in with your invited email address using a magic link. Password sign-in and
 
 ## Review your sessions
 
-Open account settings to review active sessions. Revoke access you no longer need, especially after losing a device or sharing a development environment.
+Open **Settings → Sessions** to review browser sessions and personal tokens issued by `barrel login`. Revoke a browser session to sign that browser out. Delete a personal token to remove it and immediately stop CLI access through it, including when cleaning up an already-revoked token.
+
+Browser-session management may ask you to sign in again. Use **Email me a sign-in link**, then open the link in the same browser to return to your sessions.
 
 For automation, use a project-scoped Service Token instead of copying a browser or personal CLI session into CI.
 

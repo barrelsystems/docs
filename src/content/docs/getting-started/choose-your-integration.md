@@ -3,7 +3,7 @@ title: "Choose your integration"
 description: "Find the SDK and tools that fit the app you already have."
 ---
 
-You do not need to change frameworks to use Barrel. Start with the SDK for your app, then choose how you want to register releases and operate them.
+You do not need to change frameworks to use Barrel. Start with the SDK for your app, then choose how you want to register releases and investigate them.
 
 ## Connect your app
 
@@ -13,7 +13,7 @@ You do not need to change frameworks to use Barrel. Start with the SDK for your 
 | Tauri 2                    | [Tauri SDK](/docs/sdk/tauri/)       | Tauri updater plugin                            |
 | macOS 13 or later, Swift 6 | [Swift SDK](/docs/sdk/swift/)       | Sparkle                                         |
 
-The SDK reports installations and applies Barrel's update eligibility decisions. Your native updater still downloads and installs the update.
+Keep your existing feed, hosted artifacts and signing configuration. The SDK integrates with the native updater and coordinates checks, downloads and update actions; it is not a second distribution service or a passive listener beside another update loop. Follow your framework guide to replace that loop without changing where updates come from.
 
 ## Register releases
 

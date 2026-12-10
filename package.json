@@ -70,6 +70,7 @@
       "workerd"
     ],
     "overrides": {
+      "css-what": "^8.1.0",
       "glob": "^14.0.6",
       "minimatch@>=11": "^11.0.11",
       "typedoc@0.28.20>minimatch": "^11.0.11"

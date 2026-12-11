@@ -38,7 +38,7 @@
     "@astrojs/check": "^0.9.10",
     "@astrojs/markdown-satteri": "0.4.10",
     "@axe-core/playwright": "^4.14.1",
-    "@barrel-kit/electron": "0.1.0-beta.1",
+    "@barrel-kit/electron": "0.1.0-beta.2",
     "@playwright/test": "^1.65.2",
     "@sentry/bundler-plugins": "11.10.0",
     "@tailwindcss/vite": "^4.3.5",

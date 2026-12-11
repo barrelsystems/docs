@@ -24,7 +24,7 @@ Use electron-updater for macOS, Windows, and Linux, or Electron's built-in updat
 ### Install
 
 ```sh
-npm install github:barrelsystems/sdk-electron#master
+npm install @barrel-kit/electron
 ```
 
 </li>

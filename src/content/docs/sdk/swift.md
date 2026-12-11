@@ -23,14 +23,13 @@ Keep your appcast and artifact hosting. Barrel uses your existing Sparkle config
 
 ### Install
 
-Add the package to your Swift package dependencies, then add the `BarrelKit` product to your app target.
+In Xcode, choose **File → Add Package Dependencies** and paste the repository URL:
 
-```swift title="Package.swift"
-.package(
-  url: "https://github.com/barrelsystems/sdk-swift",
-  branch: "master"
-)
+```text
+https://github.com/barrelsystems/sdk-swift
 ```
+
+Select the most recent release tag with an exact version requirement, then add the `BarrelKit` product to your app target.
 
 </li>
 <li>

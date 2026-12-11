@@ -41,4 +41,4 @@ Choose [Electron](/docs/sdk/electron/), [Tauri](/docs/sdk/tauri/), or [Swift](/d
 
 ## Early access
 
-The current SDK guides describe the observation-only source integration; the published `0.1.0-beta.1` SDKs predate that change. Each guide identifies the source installation to use after the SDK changes merge. The CLI is available as `0.1.0-beta.1`. Native SDK compatibility verification on Windows and Linux remains in progress.
+Barrel is in early access. Choose your framework’s guide to connect your existing updater, then register a release from your pipeline. Native SDK compatibility verification on Windows and Linux remains in progress.
